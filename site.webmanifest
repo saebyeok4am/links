@@ -1,0 +1,15 @@
+{
+  "name": "새벽네시",
+  "short_name": "새벽네시",
+  "description": "잠이 오지 않는 새벽의 살림 도구 — 생활비 절감 허브, 고요한 성소, 살림 기록",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#06070c",
+  "theme_color": "#06070c",
+  "icons": [
+    { "src": "assets/img/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "assets/img/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

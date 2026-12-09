@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://saebyeok4am.github.io/links/sitemap.xml
