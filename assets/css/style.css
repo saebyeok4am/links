@@ -493,6 +493,7 @@ h1 {
 
 .feature__label {
   flex: none;
+  width: 100%;
   margin-right: 2px;
   font-size: 10px;
   letter-spacing: 0.14em;
@@ -551,6 +552,14 @@ h1 {
   border-color: rgba(226, 176, 96, 0.5);
   background: rgba(226, 176, 96, 0.18);
   color: #f9e0ac;
+}
+
+.card__note {
+  margin-top: 1px;
+  font-size: 10.5px;
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: #8b8273;
 }
 
 /* ---------- 링크 복사 ---------- */
