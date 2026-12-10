@@ -766,3 +766,48 @@ h1 {
   .aura { display: none; }
   body { background: #fff; color: #111; }
 }
+
+/* ---------- 자주 묻는 것 (검색·AI가 읽는 정적 Q&A) ---------- */
+.faq-sec .faq {
+  display: grid;
+  gap: 8px;
+  margin-top: 4px;
+}
+.faq-sec details {
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.02);
+  overflow: hidden;
+}
+.faq-sec details[open] {
+  border-color: rgba(226, 176, 96, 0.35);
+}
+.faq-sec summary {
+  position: relative;
+  padding: 13px 40px 13px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #e6dcc8;
+  letter-spacing: 0;
+  cursor: pointer;
+  list-style: none;
+}
+.faq-sec summary::-webkit-details-marker { display: none; }
+.faq-sec summary::after {
+  content: "+";
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 15px;
+  font-weight: 400;
+  color: rgba(226, 176, 96, 0.8);
+}
+.faq-sec details[open] summary::after { content: "−"; }
+.faq-sec .a {
+  padding: 0 16px 15px;
+  font-size: 12.6px;
+  line-height: 1.85;
+  color: #968d7d;
+  letter-spacing: 0;
+}
