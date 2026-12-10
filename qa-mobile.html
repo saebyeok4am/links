@@ -19,10 +19,10 @@
 <script>
 const stage = document.getElementById('stage');
 const f390 = document.createElement('iframe');
-f390.id = 'f390'; f390.src = './?qa=390';
+f390.id = 'f390'; f390.src = './?qa=390&v=' + Date.now();
 stage.appendChild(f390);
 const f320 = document.createElement('iframe');
-f320.id = 'f320'; f320.src = './?qa=320';
+f320.id = 'f320'; f320.src = './?qa=320&v=' + Date.now();
 stage.appendChild(f320);
 
 const measure = (f) => {
