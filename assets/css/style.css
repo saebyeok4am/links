@@ -382,6 +382,177 @@ h1 {
   color: #6a6357;
 }
 
+/* ---------- AI 0원 실험 시리즈 (하이라이트) ---------- */
+.feature {
+  position: relative;
+  overflow: hidden;
+  padding: 17px 16px 15px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(226, 176, 96, 0.3);
+  background:
+    radial-gradient(125% 95% at 0% 0%, rgba(226, 176, 96, 0.15), transparent 60%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.062), rgba(255, 255, 255, 0.016));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 20px 44px -28px rgba(226, 176, 96, 0.55);
+}
+
+.feature::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 16px;
+  right: 16px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(226, 176, 96, 0.55), transparent);
+}
+
+.feature__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.feature__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid rgba(226, 176, 96, 0.34);
+  background: rgba(226, 176, 96, 0.12);
+  color: var(--gold-lt);
+}
+
+.feature__icon svg {
+  width: 21px;
+  height: 21px;
+}
+
+.feature__titles {
+  min-width: 0;
+}
+
+.feature__title {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.005em;
+  color: #fbf4e6;
+}
+
+.feature__meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 3px 0 0;
+  font-size: 10.5px;
+  letter-spacing: 0.05em;
+  color: #c9a878;
+}
+
+.feature__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 3px rgba(226, 176, 96, 0.14);
+  animation: pulse 2.6s var(--ease) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.feature__desc {
+  margin: 11px 0 0;
+  font-size: 12.8px;
+  line-height: 1.66;
+  color: #b3a894;
+  letter-spacing: 0;
+}
+
+.feature__desc em {
+  font-style: normal;
+  font-weight: 600;
+  color: #f2d79e;
+}
+
+.feature__results {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+  padding-top: 11px;
+  border-top: 1px solid rgba(226, 176, 96, 0.14);
+}
+
+.feature__label {
+  flex: none;
+  margin-right: 2px;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: #8d8577;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(226, 176, 96, 0.26);
+  background: rgba(226, 176, 96, 0.08);
+  font-size: 11.5px;
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: #e6c893;
+  text-decoration: none;
+  transition: border-color 0.25s var(--ease), background-color 0.25s var(--ease), color 0.25s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.chip__arrow {
+  font-size: 10px;
+  opacity: 0.7;
+}
+
+.chip:hover,
+.chip:focus-visible {
+  border-color: rgba(226, 176, 96, 0.55);
+  background: rgba(226, 176, 96, 0.16);
+  color: #ffe9bd;
+}
+
+.chip:focus-visible {
+  outline: 2px solid rgba(226, 176, 96, 0.6);
+  outline-offset: 2px;
+}
+
+/* ---------- 수요조사 CTA 카드 ---------- */
+.card--cta {
+  border-color: rgba(226, 176, 96, 0.42);
+  background:
+    radial-gradient(120% 140% at 100% 0%, rgba(226, 176, 96, 0.17), transparent 62%),
+    linear-gradient(180deg, rgba(226, 176, 96, 0.1), rgba(255, 255, 255, 0.015));
+}
+
+.card--cta .card__icon {
+  border-color: rgba(226, 176, 96, 0.38);
+  background: rgba(226, 176, 96, 0.16);
+  color: #ffe6b8;
+}
+
+.badge--accent {
+  border-color: rgba(226, 176, 96, 0.5);
+  background: rgba(226, 176, 96, 0.18);
+  color: #f9e0ac;
+}
+
 /* ---------- 링크 복사 ---------- */
 .share {
   display: flex;
@@ -445,6 +616,12 @@ h1 {
 
 .about p:last-child {
   margin-bottom: 0;
+}
+
+.about em {
+  font-style: normal;
+  font-weight: 600;
+  color: #e6c78f;
 }
 
 /* ---------- 푸터 ---------- */
@@ -519,6 +696,30 @@ h1 {
 
   .card__head {
     gap: 6px;
+  }
+
+  .feature {
+    padding: 15px 13px 13px;
+    border-radius: 14px;
+  }
+
+  .feature__title {
+    font-size: 15.5px;
+  }
+
+  .feature__desc {
+    font-size: 12.2px;
+  }
+
+  .feature__icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+  }
+
+  .chip {
+    padding: 4px 9px;
+    font-size: 11px;
   }
 }
 

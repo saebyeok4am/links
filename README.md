@@ -13,15 +13,60 @@ SNS 프로필에 넣는 링크 모음 페이지.
 
 ```js
 window.SAEBYEOK_LINKS = {
-  kmong: "https://kmong.com/gig/123456"   // 비우면 '준비 중' 카드로 남음
+  kmong: "https://kmong.com/gig/123456",       // 비우면 '준비 중' 카드로 남음
+  demandForm: "https://docs.google.com/forms/..." // 수요조사 카드가 열리는 폼
 };
 ```
 
 - 크몽 상품이 열리면 위 값을 채우고 커밋 → '준비 중' 카드가 자동으로 '의뢰하기' 링크와
   열린 상태 설명으로 바뀝니다. (`index.html` 의 `data-open-desc` 문구를 씁니다)
-- 나머지 링크(생활비 절감 허브·고요한 성소·블로그)는 `index.html` 의 `<a href="...">` 를 직접 고칩니다.
+- 나머지 링크(생활비 절감 허브·고요한 성소)는 `index.html` 의 `<a href="...">` 를 직접 고칩니다.
 - 새 링크를 추가할 때는 `index.html` 의 `<nav class="links">` 안에 `<a class="card">` 블록을 하나 복사해
   `href`·아이콘·제목·설명·배지를 바꾸면 됩니다.
+
+## 수요조사 폼 (AI 0원 실험)
+
+- 공개 응답 주소: `https://docs.google.com/forms/d/e/1FAIpQLSdu0LCxgn-3Vzlq9BAb5TslLSdmrplVGpc7lejlkPhgNtbogw/viewform`
+- 폼 ID `1otPRMeFzKBYAFWQBDULsrJckt-4hBEhZ0ew0Y3wQimk` (2026-12-10 생성 · 응답 받는 중 · 이메일 수집 안 함)
+- 문항 3개: ① 자동화하고 싶은 일(필수·장문) ② 원하는 형태(택1) ③ 알림 받을 이메일/닉네임(선택)
+- 소유 계정 주소는 이 저장소에 적지 않는다(공개 저장소이므로). 폼은 만든 구글 계정으로 로그인해
+  `docs.google.com/forms` 에서 열면 된다.
+- 새 폼으로 바꿀 때: `assets/js/links.js` 의 `demandForm` 값만 교체 + `index.html` 의 `#survey-card` 기본 `href` 도 같이 교체.
+
+## 숨긴 카드 되살리기 (네이버 블로그)
+
+2026-12-10 에 네이버 블로그 카드를 페이지에서 내렸습니다.
+
+- 이유 ①: 블로그 주소가 네이버 **메일 아이디를 추측할 수 있게** 해서 개인정보 노출 위험.
+- 이유 ②: 공개 글이 **0건**이라 링크로 보낼 이유가 없음.
+
+**되살리는 조건**: 블로그 첫 글을 올린 뒤, 아래 블록의 `href` 를 실제 블로그 주소로 바꿔
+`<nav class="links">` 안 「생활비 절감 허브」 카드 다음에 넣습니다.
+(주소를 저장소에 미리 적어 두지 않는 것이 목적이므로, 되살릴 때 직접 적습니다.)
+
+```html
+<a class="card" href="https://blog.naver.com/여기에-블로그-아이디" target="_blank" rel="noopener">
+  <span class="card__icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H16l4 4v11.5A1.5 1.5 0 0 1 18.5 21h-13A1.5 1.5 0 0 1 4 19.5Z"/>
+      <path d="M15.5 4v4.5H20"/>
+      <path d="M8 12.5h7M8 16.5h5"/>
+    </svg>
+  </span>
+  <span class="card__body">
+    <span class="card__head">
+      <span class="card__title">네이버 블로그</span>
+      <span class="badge">기록</span>
+    </span>
+    <span class="card__desc">새벽에 쓰는 살림 기록. 만든 것과 아낀 것, 해 본 이야기.</span>
+  </span>
+  <span class="card__arrow" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+  </span>
+</a>
+```
+
+되살릴 때는 `head` 의 `ProfilePage` `sameAs` 배열에도 주소를 다시 넣습니다.
 
 ## 배포
 
@@ -52,8 +97,14 @@ git add -A && git commit -m "링크 수정" && git push
 ## 확인한 것 (2026-12-09)
 
 - 라이브 https 에서 390px(iPhone 기준) 렌더링·가로 넘침 없음, 콘솔 오류 0건
-- css·js·webp·jpg·og·파비콘 모두 200, 세 링크 클릭 시 실제 페이지로 이동 확인
-  (생활비 절감 허브 / 고요한 성소 / 네이버 블로그 — 블로그는 모바일 주소로 자동 전환)
+- css·js·webp·jpg·og·파비콘 모두 200, 링크 클릭 시 실제 페이지로 이동 확인
+  (생활비 절감 허브 / 고요한 성소)
 - 320px 좁은 화면, 1280px 데스크톱 레이아웃 확인
 - JavaScript 없이도 내용·링크 모두 보임 (시계 문구만 고정 문장으로 대체)
 - 키보드 Tab 포커스, prefers-reduced-motion, 이미지 대체 텍스트 적용
+
+## 2026-12-10 업데이트
+
+- 「AI 0원 실험 시리즈」 하이라이트 블록 + 「나도 이런 AI/자동화 만들어 주세요」 수요조사 카드(구글 폼 연결) 추가
+- 네이버 블로그 카드 내림(주소로 메일 아이디 추측 가능 · 글 0건). `sameAs` 에서도 제거
+- 페이지에서 실명·전화·주소·이메일·순대 관련 정보 0건 재확인

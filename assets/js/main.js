@@ -71,7 +71,14 @@
     }
   }
 
-  /* 3. 링크 복사 — 인스타그램 프로필에 붙일 때 */
+  /* 3. 수요조사 카드 — links.js 의 demandForm 주소를 씁니다.
+        (자바스크립트가 꺼져 있으면 index.html 에 적힌 기본 주소로 열립니다) */
+  var survey = document.getElementById('survey-card');
+  if (survey && LINKS.demandForm) {
+    survey.setAttribute('href', LINKS.demandForm);
+  }
+
+  /* 4. 링크 복사 — 인스타그램 프로필에 붙일 때 */
   var shareBtn = document.getElementById('share');
   var shareLabel = document.getElementById('share-label');
 
